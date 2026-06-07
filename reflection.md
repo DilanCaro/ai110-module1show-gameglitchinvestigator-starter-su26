@@ -8,15 +8,17 @@ Answer each question in 3 to 5 sentences. Be specific and honest about what actu
 - List at least two concrete bugs you noticed at the start  
   (for example: "the hints were backwards").
 
+The game loaded fine in Streamlit, but playing it felt off right away. The hints did not match what I expected — guessing too high told me to go higher. On some attempts the game acted random, especially when I used the debug panel and watched the attempts counter. After winning once, clicking New Game still said I had already won.
+
 **Bug Reproduction Log**
 
 Document at least 3 bugs you found. Add rows as needed.
 
 | Input | Expected Behavior | Actual Behavior | Console Output / Error |
 |-------|-------------------|-----------------|------------------------|
-| | | | |
-| | | | |
-| | | | |
+| Secret 50, guess 60 on attempt 1 | "Too High" hint, message says go lower | Outcome was "Too High" but message said "Go HIGHER!" | none |
+| Secret 42, guess 42 on attempt 2 (even attempt) | Win on correct guess | Wrong hint or no win; secret compared as string on even attempts | none |
+| Win game, click New Game | Fresh game, can guess again | "You already won. Start a new game to play again." | none |
 
 ---
 
