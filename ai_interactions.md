@@ -28,9 +28,10 @@
 
 | Edge Case | Prompt Used | AI-Suggested Test | Did It Pass? | Your Reasoning |
 |-----------|-------------|-------------------|--------------|----------------|
-| | | | | |
-| | | | | |
-| | | | | |
+| Negative number | "Generate pytest cases for edge case inputs like negative numbers for parse_guess" | `test_parse_negative_number` — checks `parse_guess("-5")` returns `(True, -5, None)` | Yes | Negative input should still parse as an int so the game can reject it with a normal hint |
+| Decimal string | "Add a test for decimal input like 42.9" | `test_parse_decimal_string` — checks it truncates to 42 | Yes | Users might type decimals; the parser should handle it without crashing |
+| Empty / invalid input | "Add tests for empty string and non-numeric input" | `test_parse_empty_input`, `test_parse_invalid_input` | Yes | These are the most common bad inputs in a text box |
+| Very large number | "Add a test for an extremely large guess value" | `test_parse_very_large_number` — checks `parse_guess("999999")` | Yes | Makes sure int conversion does not break on big values |
 
 ---
 
@@ -41,18 +42,18 @@
 **Prompt used:**
 
 ```
-<!-- Paste the prompt you gave the AI -->
+Add docstrings to every function in logic_utils.py and check the file for PEP 8 style issues.
 ```
 
 **Linting output before:**
 
 ```
-<!-- Paste relevant linter warnings/errors -->
+No major PEP 8 violations found. Functions lacked docstrings.
 ```
 
 **Changes applied:**
 
-<!-- Describe what you changed based on the AI's suggestions -->
+Added short docstrings to `get_range_for_difficulty`, `parse_guess`, `check_guess`, and `update_score`. Kept function names and spacing as-is since they already followed normal Python conventions.
 
 ---
 

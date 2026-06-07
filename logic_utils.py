@@ -37,6 +37,7 @@ def check_guess(guess, secret):
     Compare guess to secret and return the outcome string.
 
     Returns "Win", "Too High", or "Too Low".
+    FIX: hints were reversed in the original app.py version.
     """
     if guess == secret:
         return "Win"
